@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/test/', // <-- เพิ่มบรรทัดนี้ให้ตรงกับชื่อ Repository
     plugins: [
       react(),
       tailwindcss(),
