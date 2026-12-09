@@ -1,7 +1,7 @@
 import { Product } from '../types/shop';
 
-export const HERO_BANNER_IMAGE = '/assets/aistudio/1796819513053_8b13b80b.jpg';
-export const BRAND_STORY_IMAGE = '/assets/aistudio/1796819513163_093a14b1.jpg';
+export const HERO_BANNER_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/1796819513053_8b13b80b.jpg`;
+export const BRAND_STORY_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/1796819513163_093a14b1.jpg`;
 
 export const DEFAULT_PRODUCTS: Product[] = [
   {
@@ -11,7 +11,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     category: 'ผิวกระจ่างใสและอมชมพู',
     price: 49,
     weight: '80 กรัม',
-    image: '/assets/aistudio/1796819514149_42294793.jpg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/1796819514149_42294793.jpg`,
     description:
       'สบู่สครับสมุนไพรสูตรสารสกัดมะเขือเทศเข้มข้น อุดมด้วยไลโคปีนและวิตามินซีธรรมชาติ ช่วยผลัดเซลล์ผิวหมองคล้ำอย่างอ่อนโยน เผยผิวแลดูกระจ่างใสอมชมพู ลดสิวและความมันส่วนเกิน พร้อมฟองนุ่มละเอียด',
     ingredients: [
@@ -34,7 +34,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     category: 'ผลัดเซลล์ผิวและสครับ',
     price: 49,
     weight: '80 กรัม',
-    image: '/assets/aistudio/1796819513218_9f0b5607.jpg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/1796819513218_9f0b5607.jpg`,
     description:
       'สบู่สครับผิวกายเมล็ดกาแฟคั่วบดละเอียด ช่วยขจัดเซลล์ผิวเก่าที่เสื่อมสภาพ กระตุ้นการไหลเวียนใต้ผิว ลดความหยาบกร้านบริเวณข้อศอก หัวเข่า และแผ่นหลัง ให้ผิวเรียบเนียนสะอาดสดชื่น',
     ingredients: [
@@ -57,7 +57,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     category: 'ลดสิวและจุดด่างดำ',
     price: 49,
     weight: '80 กรัม',
-    image: '/assets/aistudio/1796819514796_aac58e5f.jpg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/1796819514796_aac58e5f.jpg`,
     description:
       'สบู่สมุนไพรมะขามแท้ผสาน AHA ธรรมชาติ ช่วยลดเลือนจุดด่างดำ รอยสิว และความหมองคล้ำตามลำตัว ปรับสีผิวให้ดูสม่ำเสมอ พร้อมเนื้อสครับสมุนไพรที่ช่วยทำความสะอาดผิวอย่างล้ำลึกโดยไม่บาดผิว',
     ingredients: [
@@ -80,7 +80,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     category: 'ผิวเนียนนุ่มและชุ่มชื้น',
     price: 49,
     weight: '80 กรัม',
-    image: '/assets/aistudio/1796819513684_37c2355d.jpg',
+    image: `${import.meta.env.BASE_URL}assets/aistudio/1796819513684_37c2355d.jpg`,
     description:
       'สบู่สครับน้ำนมข้าวหอมมะลิบริสุทธิ์ อุดมด้วยกรดอะมิโนและวิตามิน E จากจมูกข้าว ช่วยเติมความชุ่มชื้นให้ผิวแห้งกร้าน ปลอบประโลมผิวให้เนียนนุ่มละมุน ลดจุดด่างดำ เผยผิวดูสว่างใสอย่างเป็นธรรมชาติ',
     ingredients: [
