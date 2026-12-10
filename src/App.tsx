@@ -18,7 +18,6 @@ import {
   createOrderRecord,
   filterProducts,
   getUniqueCategories,
-  isAuthorizedAdminEmail,
   STORAGE_KEYS,
 } from './utils/shopLogic';
 import { Navbar } from './components/Navbar';
@@ -29,9 +28,37 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { OrderTrackingModal } from './components/OrderTrackingModal';
-import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminDashboard } from './components/AdminDashboard';
 import { MemberAuthModal } from './components/MemberAuthModal';
+
+const ALLOWED_GOOGLE_ADMIN_EMAILS = new Set([
+  'araya42553@gmail.com',
+  'tassanaitongyong99@gmail.com',
+]);
+
+function isGoogleAdminSession(session: MemberSession | null): boolean {
+  if (!session || typeof session.email !== 'string') return false;
+
+  const sessionWithProvider = session as MemberSession & {
+    provider?: string;
+    loginProvider?: string;
+    authProvider?: string;
+  };
+
+  const provider = (
+    sessionWithProvider.provider ??
+    sessionWithProvider.loginProvider ??
+    sessionWithProvider.authProvider ??
+    ''
+  )
+    .toString()
+    .trim()
+    .toLowerCase();
+
+  if (provider !== 'google') return false;
+
+  return ALLOWED_GOOGLE_ADMIN_EMAILS.has(session.email.trim().toLowerCase());
+}
 
 function readStoredJson<T>(key: string, fallback: T): T {
   try {
@@ -81,12 +108,21 @@ export default function App() {
   const [isMemberModalOpen, setIsMemberModalOpen] = useState(false);
   const [memberModalInitialTab, setMemberModalInitialTab] = useState<'login' | 'register'>('register');
 
-  // Admin auth state is intentionally memory-only (never persisted) and strictly requires araya42553@gmail.com
-  const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
-  const [authenticatedAdminEmail, setAuthenticatedAdminEmail] = useState<string | null>(null);
-  const isAdminAuthenticated = isAuthorizedAdminEmail(authenticatedAdminEmail);
+  // Admin mode is visible and accessible only when signed in with Google using allowed emails
+  const canAccessAdmin = useMemo(() => isGoogleAdminSession(currentMember), [currentMember]);
+  const [isAdminViewOpen, setIsAdminViewOpen] = useState(false);
+
+  const isAdminAuthenticated = canAccessAdmin && isAdminViewOpen;
+  const authenticatedAdminEmail =
+    isAdminAuthenticated && currentMember ? currentMember.email.trim().toLowerCase() : null;
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!canAccessAdmin && isAdminViewOpen) {
+      setIsAdminViewOpen(false);
+    }
+  }, [canAccessAdmin, isAdminViewOpen]);
 
   useEffect(() => {
     try {
@@ -211,13 +247,13 @@ export default function App() {
   };
 
   const handleOpenAdmin = () => {
-    if (isAdminAuthenticated) return;
-    setIsAdminLoginOpen(true);
+    if (!canAccessAdmin) return;
+    setIsAdminViewOpen(true);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleExitAdmin = () => {
-    // Clear auth immediately so next visit requires signing in again
-    setAuthenticatedAdminEmail(null);
+    setIsAdminViewOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -235,6 +271,7 @@ export default function App() {
       <Navbar
         totalBars={cartCalculation.totalBars}
         isAdminView={isAdminAuthenticated}
+        canAccessAdmin={canAccessAdmin}
         currentMember={currentMember}
         onNavigateHome={handleExitAdmin}
         onOpenCart={() => setIsCartOpen(true)}
@@ -317,13 +354,6 @@ export default function App() {
             >
               ตรวจสอบคำสั่งซื้อ
             </button>
-            <button
-              type="button"
-              onClick={handleOpenAdmin}
-              className="hover:text-[#2D4A36] cursor-pointer"
-            >
-              โหมดแอดมิน
-            </button>
           </div>
         </div>
       </footer>
@@ -387,27 +417,9 @@ export default function App() {
         }}
         onLogout={() => {
           setCurrentMember(null);
-          setAuthenticatedAdminEmail(null);
+          setIsAdminViewOpen(false);
           setIsMemberModalOpen(false);
           showToast('ออกจากระบบสมาชิกแล้ว');
-        }}
-        onOpenAdminFromMember={() => {
-          setIsMemberModalOpen(false);
-          setIsAdminLoginOpen(true);
-        }}
-      />
-
-      <AdminLoginModal
-        isOpen={isAdminLoginOpen}
-        currentMember={currentMember}
-        members={members}
-        onClose={() => setIsAdminLoginOpen(false)}
-        onSuccess={(verifiedEmail) => {
-          if (!isAuthorizedAdminEmail(verifiedEmail)) return;
-          setIsAdminLoginOpen(false);
-          setAuthenticatedAdminEmail(verifiedEmail);
-          window.scrollTo({ top: 0, behavior: 'auto' });
-          showToast(`เข้าสู่โหมดแอดมินสำเร็จ (${verifiedEmail})`);
         }}
       />
 
